@@ -30,6 +30,10 @@ def validate(line: str) -> str:
     for word in ("wind", "ribs", "eloped", "drizzle"):
         if word not in lowered:
             raise ValueError(f"entry is missing its umbrella detail: {word}")
+    if not lowered.startswith("sorry, i "):
+        raise ValueError("entry must speak in the umbrella's own first person")
+    if "vanish" not in lowered:
+        raise ValueError("entry must answer the vanishing charge")
     return line
 
 
